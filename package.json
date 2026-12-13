@@ -1,0 +1,50 @@
+{
+  "name": "melodrop",
+  "version": "1.0.0",
+  "description": "Data-over-sound CLI & air-gapped acoustic modem — encodes secrets, links, and snippets into pentatonic melodies or near-ultrasonic audio with zero dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "grimmerofhope <GrimmReaper0@users.noreply.github.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GrimmReaper0/melodrop.git"
+  },
+  "homepage": "https://github.com/GrimmReaper0/melodrop#readme",
+  "bugs": {
+    "url": "https://github.com/GrimmReaper0/melodrop/issues"
+  },
+  "bin": {
+    "melodrop": "./cli/melodrop.mjs"
+  },
+  "files": [
+    "cli/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "data-over-sound",
+    "acoustic-modem",
+    "acoustic-data-transmission",
+    "ultrasonic",
+    "air-gapped",
+    "offline-transfer",
+    "dsp",
+    "goertzel",
+    "hamming-code",
+    "fsk",
+    "pentatonic",
+    "audio-steganography",
+    "nodejs",
+    "cli",
+    "zero-dependency"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node ./cli/melodrop.mjs",
+    "lint": "node --check ./cli/melodrop.mjs",
+    "test:roundtrip": "node -e \"import('node:child_process').then(async ({execFileSync}) => { const os = await import('node:os'); const path = await import('node:path'); const fs = await import('node:fs'); for (const p of ['pentatonic','ultrasonic','fast']) { const wav = path.join(os.tmpdir(), 'md_' + p + '.wav'); const msg = 'AirGap-' + p + '-2026'; execFileSync('node', ['./cli/melodrop.mjs', 'encode', msg, '-p', p, '-o', wav], {stdio:'inherit'}); const out = execFileSync('node', ['./cli/melodrop.mjs', 'decode', wav], {encoding:'utf8'}).trim(); fs.rmSync(wav, {force:true}); if (out !== msg) throw new Error('Mismatch for ' + p + ': ' + out); } console.log('All 3 acoustic profiles round-tripped OK.'); })\"",
+    "test": "npm run lint && node ./cli/melodrop.mjs --help && npm run test:roundtrip"
+  }
+}
